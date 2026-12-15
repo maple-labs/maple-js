@@ -7,9 +7,13 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # Workflow changes never pass the merge gate, so minor and patch bumps share one PR. Majors arrive one per action.
       github-actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -22,11 +26,8 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+    # No group applies to security updates, so each advisory gets its own PR and one blocked fix cannot hold the others.
     groups:
-      security-patches:
-        applies-to: security-updates
-        patterns:
-          - "*"
       prod-dependencies:
         applies-to: version-updates
         dependency-type: "production"
