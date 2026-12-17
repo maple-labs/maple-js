@@ -7,18 +7,22 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      # Workflow changes never pass the merge gate, so minor and patch bumps share one PR. Majors arrive one per action.
+      # The merge gate never merges workflow changes, so minor and patch bumps share one PR, and majors share another.
       github-actions:
         patterns:
           - "*"
         update-types:
           - "minor"
           - "patch"
+      github-actions-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-    rebase-strategy: "disabled"
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
